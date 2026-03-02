@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SebMyCars | Estimation IA carrosserie</title>
+    <meta name="description" content="SebMyCars: estimation IA carrosserie, suivi atelier, décisions réparation/remplacement basées sur une grille de prix." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container row between center">
+        <div class="brand">
+          <span class="logo">SMC</span>
+          <div>
+            <p class="m0 title">SebMyCars</p>
+            <p class="m0 subtitle">Carrosserie & estimation intelligente</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="#estimation">Estimation IA</a>
+          <a href="#resultat">Résultat</a>
+          <a href="#suivi">Suivi atelier</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="tag">Outil professionnel</p>
+            <h1>Un devis carrosserie fiable, rapide et transparent.</h1>
+            <p>
+              L’IA SebMyCars se base sur une grille de coûts réelle (tôlerie, peinture,
+              remplacement de pièce, immobilisation) pour proposer un prix cohérent.
+            </p>
+            <a class="btn" href="#estimation">Démarrer l’estimation</a>
+          </div>
+          <div class="panel">
+            <h3>Exemple de décision aile</h3>
+            <ul>
+              <li>Aile fissurée/cassée → <strong>Remplacement</strong></li>
+              <li>Bosse faible sans fissure → <strong>Réparation</strong></li>
+              <li>Temps + peinture ajustés automatiquement</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="estimation" class="section dark">
+        <div class="container">
+          <h2>Estimation IA</h2>
+          <form id="estimateForm" class="grid-2">
+            <label>Marque<input name="brand" required /></label>
+            <label>Modèle<input name="model" required /></label>
+            <label>Année<input type="number" name="year" min="1980" max="2099" required /></label>
+            <label>Zone endommagée
+              <select name="zone" required>
+                <option value="aile_avant_droite">Aile avant droite</option>
+                <option value="aile_avant_gauche">Aile avant gauche</option>
+                <option value="pare_choc_avant">Pare-choc avant</option>
+                <option value="porte_avant_droite">Porte avant droite</option>
+                <option value="porte_avant_gauche">Porte avant gauche</option>
+              </select>
+            </label>
+            <label>Profondeur rayure
+              <select name="scratchDepth" required>
+                <option value="legere">Légère</option>
+                <option value="moyenne">Moyenne</option>
+                <option value="profonde">Profonde</option>
+              </select>
+            </label>
+            <label>Bosse (cm)
+              <input type="number" name="dentCm" min="0" step="0.1" value="0" required />
+            </label>
+            <label>Pièce fissurée/cassée ?
+              <select name="partCracked" required>
+                <option value="non">Non</option>
+                <option value="oui">Oui</option>
+              </select>
+            </label>
+            <label>Photo URL (optionnel)
+              <input name="photoUrl" placeholder="https://..." />
+            </label>
+            <button type="submit" class="btn full">Analyser maintenant</button>
+          </form>
+          <p id="status" class="status"></p>
+        </div>
+      </section>
+
+      <section id="resultat" class="section">
+        <div class="container">
+          <h2>Résultat détaillé</h2>
+          <article id="resultCard" class="panel hidden">
+            <p><strong>Pièce détectée :</strong> <span data-r="partDetected">—</span></p>
+            <p><strong>Décision :</strong> <span data-r="decision">—</span></p>
+            <p><strong>Pourquoi :</strong> <span data-r="reason">—</span></p>
+            <p><strong>Temps d’immobilisation :</strong> <span data-r="estimatedTime">—</span></p>
+            <p><strong>Prix client :</strong> <span data-r="customerPrice">—</span></p>
+            <p><strong>Détail coûts :</strong> <span data-r="costBreakdown">—</span></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="suivi" class="section dark">
+        <div class="container">
+          <h2>Suivi atelier (boutons utilisables)</h2>
+          <div class="row gap">
+            <button id="btnCreate" class="btn">Créer un suivi test</button>
+            <button id="btnStart" class="btn secondary">Démarrer intervention</button>
+            <button id="btnDone" class="btn secondary">Clôturer intervention</button>
+          </div>
+          <div class="panel" id="trackPanel">
+            <p><strong>N° suivi:</strong> <span data-t="id">—</span></p>
+            <p><strong>Statut:</strong> <span data-t="status">—</span></p>
+            <p><strong>Responsable:</strong> <span data-t="owner">—</span></p>
+            <p><strong>Temps passé:</strong> <span data-t="elapsed">—</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section light">
+        <div class="container">
+          <h2>Contact</h2>
+          <p>12 Rue des Ateliers, 75000 Paris · 01 23 45 67 89 · contact@sebmycars.fr</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><div class="container">© 2026 SebMyCars</div></footer>
+    <script src="script.js"></script>
+  </body>
+</html>

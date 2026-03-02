@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 320 120" role="img" aria-label="Mutuelle Route">
+  <rect width="320" height="120" fill="#ffffff"/>
+  <rect x="14" y="14" width="292" height="92" rx="14" fill="#f3f4f7" stroke="#d9dbe2"/>
+  <text x="160" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#1f2530" font-weight="700">Mutuelle</text>
+  <text x="160" y="89" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#636c7d" font-weight="700">Route</text>
+</svg>
