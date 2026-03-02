@@ -2,6 +2,54 @@ const form = document.getElementById("estimateForm");
 const statusEl = document.getElementById("status");
 const resultCard = document.getElementById("resultCard");
 
+const ZONE_PRICE = {
+  aile_avant_droite: { repairBase: 190, replacePart: 240 },
+  aile_avant_gauche: { repairBase: 190, replacePart: 240 },
+  pare_choc_avant: { repairBase: 230, replacePart: 320 },
+  porte_avant_droite: { repairBase: 260, replacePart: 390 },
+  porte_avant_gauche: { repairBase: 260, replacePart: 390 },
+};
+
+const SCRATCH_COEF = { legere: 1, moyenne: 1.2, profonde: 1.45 };
+
+const API_BASE = window.localStorage.getItem("sebmycars_api_base") || "";
+
+function estimateLocal(payload) {
+  const zone = payload.zone || "aile_avant_droite";
+  const zoneCfg = ZONE_PRICE[zone] || ZONE_PRICE.aile_avant_droite;
+  const dent = Number(payload.dentCm || 0);
+  const cracked = Boolean(payload.partCracked);
+  const scratchCoef = SCRATCH_COEF[payload.scratchDepth] || 1;
+
+  const shouldReplaceWing =
+    zone.startsWith("aile") &&
+    (cracked || dent > 6 || payload.scratchDepth === "profonde");
+
+  const decision = shouldReplaceWing || cracked ? "Remplacement" : "Réparation";
+
+  const laborHours = decision === "Remplacement" ? 5 + dent * 0.1 : 2.5 + dent * 0.15;
+  const laborCost = laborHours * 68;
+  const paintCost = 120 * scratchCoef;
+  const partCost = decision === "Remplacement" ? zoneCfg.replacePart : 0;
+  const baseRepair = decision === "Réparation" ? zoneCfg.repairBase : 0;
+
+  const subtotal = laborCost + paintCost + partCost + baseRepair;
+  const margin = subtotal * 0.22;
+  const finalPrice = subtotal + margin;
+
+  return {
+    partDetected: zone.replaceAll("_", " "),
+    decision,
+    reason:
+      decision === "Remplacement"
+        ? "Pièce fissurée/cassée ou dommage important détecté sur la zone, remplacement recommandé."
+        : "Dommage compatible avec réparation locale (tôlerie + peinture).",
+    estimatedTime: `${Math.ceil(laborHours)} h`,
+    customerPrice: `${finalPrice.toFixed(2)} € TTC`,
+    costBreakdown: `MO ${laborCost.toFixed(0)}€ + Peinture ${paintCost.toFixed(0)}€ + Pièce ${partCost.toFixed(0)}€ + Base ${baseRepair.toFixed(0)}€ + Marge ${margin.toFixed(0)}€`,
+  };
+}
+
 function fillResult(data) {
   resultCard.classList.remove("hidden");
   ["partDetected", "decision", "reason", "estimatedTime", "customerPrice", "costBreakdown"].forEach((k) => {
@@ -19,7 +67,8 @@ form.addEventListener("submit", async (event) => {
   data.partCracked = data.partCracked === "oui";
 
   try {
-    const res = await fetch("/api/estimate", {
+    const endpoint = `${API_BASE}/api/estimate`;
+    const res = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
@@ -28,9 +77,12 @@ form.addEventListener("submit", async (event) => {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = await res.json();
     fillResult(json);
-    statusEl.textContent = "Estimation générée.";
+    statusEl.textContent = "Estimation générée via API.";
   } catch (error) {
-    statusEl.textContent = "API indisponible, impossible de calculer.";
+    const localResult = estimateLocal(data);
+    fillResult(localResult);
+    statusEl.textContent =
+      "API indisponible : estimation locale activée automatiquement (fonctionne sur GitHub/Netlify).";
   }
 });
 
