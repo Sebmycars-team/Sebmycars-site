@@ -1,0 +1,8 @@
+{
+  "name": "sebmycars-site",
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node api-server.js"
+  }
+}
